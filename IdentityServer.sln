@@ -1,0 +1,55 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 18
+VisualStudioVersion = 18.3.11520.95 d18.3
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IdentityServer", "IdentityServer\IdentityServer.csproj", "{AF5BEFDA-28AE-7603-040D-593562AC6BD5}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IdentityServer.EntityFramework", "IdentityServer.EntityFramework\IdentityServer.EntityFramework.csproj", "{3F1C446F-E42B-6A4F-006C-30849187E93E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IdentityServer.EntityFramework.Storage", "IdentityServer.EntityFramework.Storage\IdentityServer.EntityFramework.Storage.csproj", "{5706954D-05B7-31D2-5A6D-71ED75DC7C83}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IdentityServer.Storage", "IdentityServer.Storage\IdentityServer.Storage.csproj", "{C2C84C10-B430-6DB0-DECC-552B785D5477}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IdentityServer.Utils", "IdentityServer.Utils\IdentityServer.Utils.csproj", "{AB2A139C-C751-88FE-42E7-911CEEAADA9A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Sha256Generator", "Sha256Generator\Sha256Generator.csproj", "{0617303A-A6F3-D92F-B8FB-57F024A4D86A}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{AF5BEFDA-28AE-7603-040D-593562AC6BD5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AF5BEFDA-28AE-7603-040D-593562AC6BD5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AF5BEFDA-28AE-7603-040D-593562AC6BD5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AF5BEFDA-28AE-7603-040D-593562AC6BD5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3F1C446F-E42B-6A4F-006C-30849187E93E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3F1C446F-E42B-6A4F-006C-30849187E93E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3F1C446F-E42B-6A4F-006C-30849187E93E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3F1C446F-E42B-6A4F-006C-30849187E93E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5706954D-05B7-31D2-5A6D-71ED75DC7C83}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5706954D-05B7-31D2-5A6D-71ED75DC7C83}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5706954D-05B7-31D2-5A6D-71ED75DC7C83}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5706954D-05B7-31D2-5A6D-71ED75DC7C83}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C2C84C10-B430-6DB0-DECC-552B785D5477}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C2C84C10-B430-6DB0-DECC-552B785D5477}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C2C84C10-B430-6DB0-DECC-552B785D5477}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C2C84C10-B430-6DB0-DECC-552B785D5477}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AB2A139C-C751-88FE-42E7-911CEEAADA9A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AB2A139C-C751-88FE-42E7-911CEEAADA9A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AB2A139C-C751-88FE-42E7-911CEEAADA9A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AB2A139C-C751-88FE-42E7-911CEEAADA9A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0617303A-A6F3-D92F-B8FB-57F024A4D86A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0617303A-A6F3-D92F-B8FB-57F024A4D86A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0617303A-A6F3-D92F-B8FB-57F024A4D86A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0617303A-A6F3-D92F-B8FB-57F024A4D86A}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {6747B1A6-C13F-40CF-8367-06BBAE546A8B}
+	EndGlobalSection
+EndGlobal
