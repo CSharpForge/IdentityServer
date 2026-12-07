@@ -42,6 +42,14 @@ namespace IdentityServer4.Validation
                 throw new InvalidOperationException("Credential is not a x509 certificate.");
             }
 
+            // A subject name is public, so it only identifies a client when a trusted CA vouches
+            // for it. Never match name secrets against self-signed certificates.
+            if (cert.SubjectName.RawData.AsSpan().SequenceEqual(cert.IssuerName.RawData))
+            {
+                _logger.LogWarning("Self-signed certificate cannot be used with an x509 name secret; use a thumbprint secret instead.");
+                return fail;
+            }
+
             var name = cert.Subject;
             if (name == null)
             {

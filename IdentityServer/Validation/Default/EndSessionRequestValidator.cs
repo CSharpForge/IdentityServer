@@ -126,7 +126,13 @@ namespace IdentityServer4.Validation
 
                 // validate sub claim against currently logged on user
                 var subClaim = tokenValidationResult.Claims.FirstOrDefault(c => c.Type == JwtClaimTypes.Subject);
-                if (subClaim != null && isAuthenticated)
+                if (subClaim == null || subClaim.Value.IsMissing())
+                {
+                    // a hint that does not identify a user must not skip the sign-out prompt
+                    return Invalid("Id token hint does not contain a subject", validatedRequest);
+                }
+
+                if (isAuthenticated)
                 {
                     if (subject.GetSubjectId() != subClaim.Value)
                     {

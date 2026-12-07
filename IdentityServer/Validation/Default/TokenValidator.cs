@@ -105,6 +105,15 @@ namespace IdentityServer4.Validation
                 return result;
             }
 
+            // Make sure this really is an identity token. Without this, an access token whose
+            // audience happens to equal a client ID (e.g. an API resource named like a client)
+            // is accepted as an id_token_hint, enabling silent sign-out and redirects.
+            if (!IsIdentityToken(token, result.Claims))
+            {
+                LogError("Token is not an identity token");
+                return Invalid(OidcConstants.ProtectedResourceErrors.InvalidToken);
+            }
+
             _logger.LogDebug("Calling into custom token validator: {type}", _customValidator.GetType().FullName);
             var customResult = await _customValidator.ValidateIdentityTokenAsync(result);
 
@@ -407,6 +416,30 @@ namespace IdentityServer4.Validation
 
             claims.AddRange(token.Claims);
             return claims;
+        }
+
+        private bool IsIdentityToken(string token, IEnumerable<Claim> claims)
+        {
+            // access tokens carry the configured access token type header (at+jwt by default)
+            if (_options.AccessTokenJwtType.IsPresent())
+            {
+                var type = new JwtSecurityToken(token).Header.Typ;
+                if (string.Equals(type, _options.AccessTokenJwtType, StringComparison.OrdinalIgnoreCase))
+                {
+                    return false;
+                }
+            }
+
+            var claimList = claims?.ToList() ?? new List<Claim>();
+
+            // access tokens issued by IdentityServer always carry client_id; identity tokens never do
+            if (claimList.Any(c => c.Type == JwtClaimTypes.ClientId))
+            {
+                return false;
+            }
+
+            // identity tokens must identify the user (OIDC Core 2: sub is required)
+            return claimList.Any(c => c.Type == JwtClaimTypes.Subject && c.Value.IsPresent());
         }
 
         private string GetClientIdFromJwt(string token)

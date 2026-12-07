@@ -1,33 +1,38 @@
 ﻿// Copyright (c) Brock Allen & Dominick Baier. All rights reserved.
 // Licensed under the Apache License, Version 2.0. See LICENSE in the project root for license information.
 
+using static IdentityServer4.EntityFramework.Mappers.MappingHelpers;
 
-using AutoMapper;
-using IdentityServer4.EntityFramework.Entities;
+#nullable disable
 
 namespace IdentityServer4.EntityFramework.Mappers
 {
     /// <summary>
-    /// Extension methods to map to/from entity/model for scopes.
+    /// Extension methods to map to/from entity/model for API scopes.
     /// </summary>
     public static class ScopeMappers
     {
-        static ScopeMappers()
-        {
-            Mapper = new MapperConfiguration(cfg => cfg.AddProfile<ScopeMapperProfile>())
-                .CreateMapper();
-        }
-
-        internal static IMapper Mapper { get; }
-
         /// <summary>
         /// Maps an entity to a model.
         /// </summary>
         /// <param name="entity">The entity.</param>
         /// <returns></returns>
-        public static Models.ApiScope ToModel(this ApiScope entity)
+        public static Models.ApiScope ToModel(this Entities.ApiScope entity)
         {
-            return entity == null ? null : Mapper.Map<Models.ApiScope>(entity);
+            if (entity == null) return null;
+
+            return new Models.ApiScope
+            {
+                Enabled = entity.Enabled,
+                Name = entity.Name,
+                DisplayName = entity.DisplayName,
+                Description = entity.Description,
+                Required = entity.Required,
+                Emphasize = entity.Emphasize,
+                ShowInDiscoveryDocument = entity.ShowInDiscoveryDocument,
+                UserClaims = ToSet(entity.UserClaims, x => x.Type),
+                Properties = ToDictionary(entity.Properties)
+            };
         }
 
         /// <summary>
@@ -35,9 +40,22 @@ namespace IdentityServer4.EntityFramework.Mappers
         /// </summary>
         /// <param name="model">The model.</param>
         /// <returns></returns>
-        public static ApiScope ToEntity(this Models.ApiScope model)
+        public static Entities.ApiScope ToEntity(this Models.ApiScope model)
         {
-            return model == null ? null : Mapper.Map<ApiScope>(model);
+            if (model == null) return null;
+
+            return new Entities.ApiScope
+            {
+                Enabled = model.Enabled,
+                Name = model.Name,
+                DisplayName = model.DisplayName,
+                Description = model.Description,
+                Required = model.Required,
+                Emphasize = model.Emphasize,
+                ShowInDiscoveryDocument = model.ShowInDiscoveryDocument,
+                UserClaims = ToList(model.UserClaims, x => new Entities.ApiScopeClaim { Type = x }),
+                Properties = ToProperties<Entities.ApiScopeProperty>(model.Properties)
+            };
         }
     }
 }

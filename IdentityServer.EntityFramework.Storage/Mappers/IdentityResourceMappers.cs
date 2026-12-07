@@ -1,9 +1,9 @@
 ﻿// Copyright (c) Brock Allen & Dominick Baier. All rights reserved.
 // Licensed under the Apache License, Version 2.0. See LICENSE in the project root for license information.
 
+using static IdentityServer4.EntityFramework.Mappers.MappingHelpers;
 
-using AutoMapper;
-using IdentityServer4.EntityFramework.Entities;
+#nullable disable
 
 namespace IdentityServer4.EntityFramework.Mappers
 {
@@ -12,22 +12,27 @@ namespace IdentityServer4.EntityFramework.Mappers
     /// </summary>
     public static class IdentityResourceMappers
     {
-        static IdentityResourceMappers()
-        {
-            Mapper = new MapperConfiguration(cfg => cfg.AddProfile<IdentityResourceMapperProfile>())
-                .CreateMapper();
-        }
-
-        internal static IMapper Mapper { get; }
-
         /// <summary>
         /// Maps an entity to a model.
         /// </summary>
         /// <param name="entity">The entity.</param>
         /// <returns></returns>
-        public static Models.IdentityResource ToModel(this IdentityResource entity)
+        public static Models.IdentityResource ToModel(this Entities.IdentityResource entity)
         {
-            return entity == null ? null : Mapper.Map<Models.IdentityResource>(entity);
+            if (entity == null) return null;
+
+            return new Models.IdentityResource
+            {
+                Enabled = entity.Enabled,
+                Name = entity.Name,
+                DisplayName = entity.DisplayName,
+                Description = entity.Description,
+                Required = entity.Required,
+                Emphasize = entity.Emphasize,
+                ShowInDiscoveryDocument = entity.ShowInDiscoveryDocument,
+                UserClaims = ToSet(entity.UserClaims, x => x.Type),
+                Properties = ToDictionary(entity.Properties)
+            };
         }
 
         /// <summary>
@@ -35,9 +40,22 @@ namespace IdentityServer4.EntityFramework.Mappers
         /// </summary>
         /// <param name="model">The model.</param>
         /// <returns></returns>
-        public static IdentityResource ToEntity(this Models.IdentityResource model)
+        public static Entities.IdentityResource ToEntity(this Models.IdentityResource model)
         {
-            return model == null ? null : Mapper.Map<IdentityResource>(model);
+            if (model == null) return null;
+
+            return new Entities.IdentityResource
+            {
+                Enabled = model.Enabled,
+                Name = model.Name,
+                DisplayName = model.DisplayName,
+                Description = model.Description,
+                Required = model.Required,
+                Emphasize = model.Emphasize,
+                ShowInDiscoveryDocument = model.ShowInDiscoveryDocument,
+                UserClaims = ToList(model.UserClaims, x => new Entities.IdentityResourceClaim { Type = x }),
+                Properties = ToProperties<Entities.IdentityResourceProperty>(model.Properties)
+            };
         }
     }
 }
